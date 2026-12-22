@@ -1,24 +1,31 @@
 {
   "schema_version": 2,
-  "cluster_name": "example-cluster",
-  "scan_timestamp": "2025-12-28T00:00:00Z",
+  "cluster_name": "Demo Shop (fictional data)",
+  "scan_timestamp": "2026-01-15T09:00:00Z",
   "databases": [
     {
-      "name": "sampledb",
-      "size_bytes": 1572864,
-      "data_size_bytes": 2097152,
+      "name": "accounts",
+      "size_bytes": 51851460,
+      "data_size_bytes": 86419100,
       "collections": [
         {
           "name": "users",
-          "document_count": 1234,
-          "average_doc_size_bytes": 512,
-          "size_bytes": 987654,
-          "indexes": ["_id", "email"],
+          "document_count": 48210,
+          "average_doc_size_bytes": 910,
+          "size_bytes": 26322660,
+          "indexes": [
+            "_id_",
+            "email_1",
+            "username_1"
+          ],
           "fields": [
             {
               "path": "_id",
               "types": [
-                { "type": "objectId", "frequency_percent": 100 }
+                {
+                  "type": "objectId",
+                  "frequency_percent": 100
+                }
               ],
               "inferred_type": "objectId",
               "presence_percent": 100
@@ -26,52 +33,1628 @@
             {
               "path": "email",
               "types": [
-                { "type": "string", "frequency_percent": 97.5 },
-                { "type": "null", "frequency_percent": 2.5 }
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
               ],
               "inferred_type": "string",
-              "presence_percent": 99
+              "presence_percent": 100
             },
             {
-              "path": "name",
+              "path": "username",
               "types": [
-                { "type": "string", "frequency_percent": 95 }
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
               ],
               "inferred_type": "string",
-              "presence_percent": 95
+              "presence_percent": 100
             },
             {
-              "path": "signup_date",
+              "path": "firstName",
               "types": [
-                { "type": "date", "frequency_percent": 90 },
-                { "type": "string", "frequency_percent": 10 }
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
               ],
-              "inferred_type": "date",
-              "presence_percent": 90
+              "inferred_type": "string",
+              "presence_percent": 98
             },
             {
-              "path": "profile.age",
+              "path": "lastName",
               "types": [
-                { "type": "int", "frequency_percent": 70 },
-                { "type": "null", "frequency_percent": 30 }
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
               ],
-              "inferred_type": "int",
-              "presence_percent": 70
+              "inferred_type": "string",
+              "presence_percent": 98
             },
             {
-              "path": "profile.prefs",
+              "path": "password",
               "types": [
-                { "type": "object", "frequency_percent": 50 }
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
               ],
-              "inferred_type": "object",
-              "presence_percent": 50
+              "inferred_type": "string",
+              "presence_percent": 100
+            },
+            {
+              "path": "emailVerified",
+              "types": [
+                {
+                  "type": "boolean",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "boolean",
+              "presence_percent": 100
             },
             {
               "path": "isActive",
               "types": [
-                { "type": "bool", "frequency_percent": 100 }
+                {
+                  "type": "boolean",
+                  "frequency_percent": 100
+                }
               ],
-              "inferred_type": "bool",
+              "inferred_type": "boolean",
+              "presence_percent": 100
+            },
+            {
+              "path": "createdAt",
+              "types": [
+                {
+                  "type": "date",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "date",
+              "presence_percent": 100
+            },
+            {
+              "path": "profile",
+              "types": [
+                {
+                  "type": "object",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "object",
+              "presence_percent": 90,
+              "nested_fields": [
+                {
+                  "path": "birthDate",
+                  "types": [
+                    {
+                      "type": "date",
+                      "frequency_percent": 100
+                    }
+                  ],
+                  "inferred_type": "date",
+                  "presence_percent": 71
+                },
+                {
+                  "path": "gender",
+                  "types": [
+                    {
+                      "type": "string",
+                      "frequency_percent": 100
+                    }
+                  ],
+                  "inferred_type": "string",
+                  "presence_percent": 54
+                },
+                {
+                  "path": "nationality",
+                  "types": [
+                    {
+                      "type": "string",
+                      "frequency_percent": 100
+                    }
+                  ],
+                  "inferred_type": "string",
+                  "presence_percent": 33
+                },
+                {
+                  "path": "phoneNumber",
+                  "types": [
+                    {
+                      "type": "string",
+                      "frequency_percent": 100
+                    }
+                  ],
+                  "inferred_type": "string",
+                  "presence_percent": 62
+                },
+                {
+                  "path": "phoneCountryCode",
+                  "types": [
+                    {
+                      "type": "string",
+                      "frequency_percent": 100
+                    }
+                  ],
+                  "inferred_type": "string",
+                  "presence_percent": 62
+                },
+                {
+                  "path": "bio",
+                  "types": [
+                    {
+                      "type": "string",
+                      "frequency_percent": 100
+                    }
+                  ],
+                  "inferred_type": "string",
+                  "presence_percent": 18
+                },
+                {
+                  "path": "pictureUrl",
+                  "types": [
+                    {
+                      "type": "string",
+                      "frequency_percent": 100
+                    }
+                  ],
+                  "inferred_type": "string",
+                  "presence_percent": 40
+                },
+                {
+                  "path": "address",
+                  "types": [
+                    {
+                      "type": "object",
+                      "frequency_percent": 100
+                    }
+                  ],
+                  "inferred_type": "object",
+                  "presence_percent": 66,
+                  "nested_fields": [
+                    {
+                      "path": "line1",
+                      "types": [
+                        {
+                          "type": "string",
+                          "frequency_percent": 100
+                        }
+                      ],
+                      "inferred_type": "string",
+                      "presence_percent": 100
+                    },
+                    {
+                      "path": "line2",
+                      "types": [
+                        {
+                          "type": "string",
+                          "frequency_percent": 100
+                        }
+                      ],
+                      "inferred_type": "string",
+                      "presence_percent": 21
+                    },
+                    {
+                      "path": "city",
+                      "types": [
+                        {
+                          "type": "string",
+                          "frequency_percent": 100
+                        }
+                      ],
+                      "inferred_type": "string",
+                      "presence_percent": 100
+                    },
+                    {
+                      "path": "zipCode",
+                      "types": [
+                        {
+                          "type": "string",
+                          "frequency_percent": 100
+                        }
+                      ],
+                      "inferred_type": "string",
+                      "presence_percent": 100
+                    },
+                    {
+                      "path": "countryCode",
+                      "types": [
+                        {
+                          "type": "string",
+                          "frequency_percent": 100
+                        }
+                      ],
+                      "inferred_type": "string",
+                      "presence_percent": 100
+                    },
+                    {
+                      "path": "coordinates",
+                      "types": [
+                        {
+                          "type": "array",
+                          "frequency_percent": 100
+                        }
+                      ],
+                      "inferred_type": "array",
+                      "presence_percent": 100
+                    },
+                    {
+                      "path": "coordinates[]",
+                      "types": [
+                        {
+                          "type": "double",
+                          "frequency_percent": 100
+                        }
+                      ],
+                      "inferred_type": "double",
+                      "presence_percent": 100
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "emails",
+              "types": [
+                {
+                  "type": "array",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "array",
+              "presence_percent": 100,
+              "nested_fields": [
+                {
+                  "path": "address",
+                  "types": [
+                    {
+                      "type": "string",
+                      "frequency_percent": 100
+                    }
+                  ],
+                  "inferred_type": "string",
+                  "presence_percent": 100
+                },
+                {
+                  "path": "label",
+                  "types": [
+                    {
+                      "type": "string",
+                      "frequency_percent": 100
+                    }
+                  ],
+                  "inferred_type": "string",
+                  "presence_percent": 40
+                },
+                {
+                  "path": "verified",
+                  "types": [
+                    {
+                      "type": "boolean",
+                      "frequency_percent": 100
+                    }
+                  ],
+                  "inferred_type": "boolean",
+                  "presence_percent": 100
+                }
+              ]
+            },
+            {
+              "path": "emails[]",
+              "types": [
+                {
+                  "type": "object",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "object",
+              "presence_percent": 100
+            },
+            {
+              "path": "sessions",
+              "types": [
+                {
+                  "type": "array",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "array",
+              "presence_percent": 83,
+              "nested_fields": [
+                {
+                  "path": "token",
+                  "types": [
+                    {
+                      "type": "string",
+                      "frequency_percent": 100
+                    }
+                  ],
+                  "inferred_type": "string",
+                  "presence_percent": 100
+                },
+                {
+                  "path": "ipAddress",
+                  "types": [
+                    {
+                      "type": "string",
+                      "frequency_percent": 100
+                    }
+                  ],
+                  "inferred_type": "string",
+                  "presence_percent": 100
+                },
+                {
+                  "path": "userAgent",
+                  "types": [
+                    {
+                      "type": "string",
+                      "frequency_percent": 100
+                    }
+                  ],
+                  "inferred_type": "string",
+                  "presence_percent": 100
+                },
+                {
+                  "path": "createdAt",
+                  "types": [
+                    {
+                      "type": "date",
+                      "frequency_percent": 100
+                    }
+                  ],
+                  "inferred_type": "date",
+                  "presence_percent": 100
+                }
+              ]
+            },
+            {
+              "path": "sessions[]",
+              "types": [
+                {
+                  "type": "object",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "object",
+              "presence_percent": 83
+            }
+          ]
+        },
+        {
+          "name": "loginAttempts",
+          "document_count": 193400,
+          "average_doc_size_bytes": 220,
+          "size_bytes": 25528800,
+          "indexes": [
+            "_id_",
+            "userId_1"
+          ],
+          "fields": [
+            {
+              "path": "_id",
+              "types": [
+                {
+                  "type": "objectId",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "objectId",
+              "presence_percent": 100
+            },
+            {
+              "path": "userId",
+              "types": [
+                {
+                  "type": "objectId",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "objectId",
+              "presence_percent": 100
+            },
+            {
+              "path": "ip",
+              "types": [
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "string",
+              "presence_percent": 100
+            },
+            {
+              "path": "userAgent",
+              "types": [
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "string",
+              "presence_percent": 100
+            },
+            {
+              "path": "success",
+              "types": [
+                {
+                  "type": "boolean",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "boolean",
+              "presence_percent": 100
+            },
+            {
+              "path": "createdAt",
+              "types": [
+                {
+                  "type": "date",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "date",
+              "presence_percent": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "shop",
+      "size_bytes": 116790954,
+      "data_size_bytes": 194651590,
+      "collections": [
+        {
+          "name": "customers",
+          "document_count": 31877,
+          "average_doc_size_bytes": 640,
+          "size_bytes": 12240768,
+          "indexes": [
+            "_id_",
+            "userId_1"
+          ],
+          "fields": [
+            {
+              "path": "_id",
+              "types": [
+                {
+                  "type": "objectId",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "objectId",
+              "presence_percent": 100
+            },
+            {
+              "path": "userId",
+              "types": [
+                {
+                  "type": "objectId",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "objectId",
+              "presence_percent": 100
+            },
+            {
+              "path": "first_name",
+              "types": [
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "string",
+              "presence_percent": 100
+            },
+            {
+              "path": "last_name",
+              "types": [
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "string",
+              "presence_percent": 100
+            },
+            {
+              "path": "fullName",
+              "types": [
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "string",
+              "presence_percent": 64
+            },
+            {
+              "path": "mail",
+              "types": [
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "string",
+              "presence_percent": 100
+            },
+            {
+              "path": "mobilePhone",
+              "types": [
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "string",
+              "presence_percent": 47
+            },
+            {
+              "path": "billingAddress",
+              "types": [
+                {
+                  "type": "object",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "object",
+              "presence_percent": 88,
+              "nested_fields": [
+                {
+                  "path": "line1",
+                  "types": [
+                    {
+                      "type": "string",
+                      "frequency_percent": 100
+                    }
+                  ],
+                  "inferred_type": "string",
+                  "presence_percent": 100
+                },
+                {
+                  "path": "postalCode",
+                  "types": [
+                    {
+                      "type": "string",
+                      "frequency_percent": 100
+                    }
+                  ],
+                  "inferred_type": "string",
+                  "presence_percent": 100
+                },
+                {
+                  "path": "city",
+                  "types": [
+                    {
+                      "type": "string",
+                      "frequency_percent": 100
+                    }
+                  ],
+                  "inferred_type": "string",
+                  "presence_percent": 100
+                },
+                {
+                  "path": "countryCode",
+                  "types": [
+                    {
+                      "type": "string",
+                      "frequency_percent": 100
+                    }
+                  ],
+                  "inferred_type": "string",
+                  "presence_percent": 100
+                }
+              ]
+            },
+            {
+              "path": "hasNewsletter",
+              "types": [
+                {
+                  "type": "boolean",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "boolean",
+              "presence_percent": 100
+            }
+          ]
+        },
+        {
+          "name": "orders",
+          "document_count": 120553,
+          "average_doc_size_bytes": 1430,
+          "size_bytes": 103434474,
+          "indexes": [
+            "_id_",
+            "userId_1",
+            "createdAt_-1"
+          ],
+          "fields": [
+            {
+              "path": "_id",
+              "types": [
+                {
+                  "type": "objectId",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "objectId",
+              "presence_percent": 100
+            },
+            {
+              "path": "userId",
+              "types": [
+                {
+                  "type": "objectId",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "objectId",
+              "presence_percent": 100
+            },
+            {
+              "path": "status",
+              "types": [
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "string",
+              "presence_percent": 100
+            },
+            {
+              "path": "total",
+              "types": [
+                {
+                  "type": "double",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "double",
+              "presence_percent": 100
+            },
+            {
+              "path": "createdAt",
+              "types": [
+                {
+                  "type": "date",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "date",
+              "presence_percent": 100
+            },
+            {
+              "path": "shipping",
+              "types": [
+                {
+                  "type": "object",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "object",
+              "presence_percent": 100,
+              "nested_fields": [
+                {
+                  "path": "carrierName",
+                  "types": [
+                    {
+                      "type": "string",
+                      "frequency_percent": 100
+                    }
+                  ],
+                  "inferred_type": "string",
+                  "presence_percent": 100
+                },
+                {
+                  "path": "trackingNumber",
+                  "types": [
+                    {
+                      "type": "string",
+                      "frequency_percent": 100
+                    }
+                  ],
+                  "inferred_type": "string",
+                  "presence_percent": 76
+                },
+                {
+                  "path": "recipient",
+                  "types": [
+                    {
+                      "type": "object",
+                      "frequency_percent": 100
+                    }
+                  ],
+                  "inferred_type": "object",
+                  "presence_percent": 100,
+                  "nested_fields": [
+                    {
+                      "path": "firstName",
+                      "types": [
+                        {
+                          "type": "string",
+                          "frequency_percent": 100
+                        }
+                      ],
+                      "inferred_type": "string",
+                      "presence_percent": 100
+                    },
+                    {
+                      "path": "lastName",
+                      "types": [
+                        {
+                          "type": "string",
+                          "frequency_percent": 100
+                        }
+                      ],
+                      "inferred_type": "string",
+                      "presence_percent": 100
+                    },
+                    {
+                      "path": "phone",
+                      "types": [
+                        {
+                          "type": "string",
+                          "frequency_percent": 100
+                        }
+                      ],
+                      "inferred_type": "string",
+                      "presence_percent": 58
+                    },
+                    {
+                      "path": "address",
+                      "types": [
+                        {
+                          "type": "object",
+                          "frequency_percent": 100
+                        }
+                      ],
+                      "inferred_type": "object",
+                      "presence_percent": 100,
+                      "nested_fields": [
+                        {
+                          "path": "streetNumber",
+                          "types": [
+                            {
+                              "type": "string",
+                              "frequency_percent": 100
+                            }
+                          ],
+                          "inferred_type": "string",
+                          "presence_percent": 100
+                        },
+                        {
+                          "path": "name",
+                          "types": [
+                            {
+                              "type": "string",
+                              "frequency_percent": 100
+                            }
+                          ],
+                          "inferred_type": "string",
+                          "presence_percent": 100
+                        },
+                        {
+                          "path": "city",
+                          "types": [
+                            {
+                              "type": "string",
+                              "frequency_percent": 100
+                            }
+                          ],
+                          "inferred_type": "string",
+                          "presence_percent": 100
+                        },
+                        {
+                          "path": "postalCode",
+                          "types": [
+                            {
+                              "type": "string",
+                              "frequency_percent": 100
+                            }
+                          ],
+                          "inferred_type": "string",
+                          "presence_percent": 100
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "items",
+              "types": [
+                {
+                  "type": "array",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "array",
+              "presence_percent": 100,
+              "nested_fields": [
+                {
+                  "path": "sku",
+                  "types": [
+                    {
+                      "type": "string",
+                      "frequency_percent": 100
+                    }
+                  ],
+                  "inferred_type": "string",
+                  "presence_percent": 100
+                },
+                {
+                  "path": "name",
+                  "types": [
+                    {
+                      "type": "string",
+                      "frequency_percent": 100
+                    }
+                  ],
+                  "inferred_type": "string",
+                  "presence_percent": 100
+                },
+                {
+                  "path": "quantity",
+                  "types": [
+                    {
+                      "type": "double",
+                      "frequency_percent": 100
+                    }
+                  ],
+                  "inferred_type": "double",
+                  "presence_percent": 100
+                },
+                {
+                  "path": "unitPrice",
+                  "types": [
+                    {
+                      "type": "double",
+                      "frequency_percent": 100
+                    }
+                  ],
+                  "inferred_type": "double",
+                  "presence_percent": 100
+                }
+              ]
+            },
+            {
+              "path": "items[]",
+              "types": [
+                {
+                  "type": "object",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "object",
+              "presence_percent": 100
+            }
+          ]
+        },
+        {
+          "name": "products",
+          "document_count": 2384,
+          "average_doc_size_bytes": 780,
+          "size_bytes": 1115712,
+          "indexes": [
+            "_id_",
+            "sku_1"
+          ],
+          "fields": [
+            {
+              "path": "_id",
+              "types": [
+                {
+                  "type": "objectId",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "objectId",
+              "presence_percent": 100
+            },
+            {
+              "path": "sku",
+              "types": [
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "string",
+              "presence_percent": 100
+            },
+            {
+              "path": "name",
+              "types": [
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "string",
+              "presence_percent": 100
+            },
+            {
+              "path": "brandName",
+              "types": [
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "string",
+              "presence_percent": 91
+            },
+            {
+              "path": "description",
+              "types": [
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "string",
+              "presence_percent": 97
+            },
+            {
+              "path": "price",
+              "types": [
+                {
+                  "type": "double",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "double",
+              "presence_percent": 100
+            },
+            {
+              "path": "tags",
+              "types": [
+                {
+                  "type": "array",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "array",
+              "presence_percent": 55
+            },
+            {
+              "path": "tags[]",
+              "types": [
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "string",
+              "presence_percent": 55
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "billing",
+      "size_bytes": 5244288,
+      "data_size_bytes": 8740480,
+      "collections": [
+        {
+          "name": "paymentMethods",
+          "document_count": 27504,
+          "average_doc_size_bytes": 310,
+          "size_bytes": 5115744,
+          "indexes": [
+            "_id_",
+            "userId_1"
+          ],
+          "fields": [
+            {
+              "path": "_id",
+              "types": [
+                {
+                  "type": "objectId",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "objectId",
+              "presence_percent": 100
+            },
+            {
+              "path": "userId",
+              "types": [
+                {
+                  "type": "objectId",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "objectId",
+              "presence_percent": 100
+            },
+            {
+              "path": "accountHolderName",
+              "types": [
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "string",
+              "presence_percent": 100
+            },
+            {
+              "path": "iban",
+              "types": [
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "string",
+              "presence_percent": 44
+            },
+            {
+              "path": "bic",
+              "types": [
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "string",
+              "presence_percent": 44
+            },
+            {
+              "path": "stripeCustomerId",
+              "types": [
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "string",
+              "presence_percent": 56
+            },
+            {
+              "path": "last4",
+              "types": [
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "string",
+              "presence_percent": 56
+            },
+            {
+              "path": "createdAt",
+              "types": [
+                {
+                  "type": "date",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "date",
+              "presence_percent": 100
+            }
+          ]
+        },
+        {
+          "name": "companies",
+          "document_count": 412,
+          "average_doc_size_bytes": 520,
+          "size_bytes": 128544,
+          "indexes": [
+            "_id_"
+          ],
+          "fields": [
+            {
+              "path": "_id",
+              "types": [
+                {
+                  "type": "objectId",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "objectId",
+              "presence_percent": 100
+            },
+            {
+              "path": "companyName",
+              "types": [
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "string",
+              "presence_percent": 100
+            },
+            {
+              "path": "legalName",
+              "types": [
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "string",
+              "presence_percent": 100
+            },
+            {
+              "path": "siret",
+              "types": [
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "string",
+              "presence_percent": 93
+            },
+            {
+              "path": "contactEmail",
+              "types": [
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "string",
+              "presence_percent": 100
+            },
+            {
+              "path": "vatNumber",
+              "types": [
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "string",
+              "presence_percent": 80
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hr",
+      "size_bytes": 166320,
+      "data_size_bytes": 277200,
+      "collections": [
+        {
+          "name": "employees",
+          "document_count": 168,
+          "average_doc_size_bytes": 1650,
+          "size_bytes": 166320,
+          "indexes": [
+            "_id_",
+            "userId_1"
+          ],
+          "fields": [
+            {
+              "path": "_id",
+              "types": [
+                {
+                  "type": "objectId",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "objectId",
+              "presence_percent": 100
+            },
+            {
+              "path": "userId",
+              "types": [
+                {
+                  "type": "objectId",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "objectId",
+              "presence_percent": 100
+            },
+            {
+              "path": "firstName",
+              "types": [
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "string",
+              "presence_percent": 100
+            },
+            {
+              "path": "lastName",
+              "types": [
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "string",
+              "presence_percent": 100
+            },
+            {
+              "path": "managerName",
+              "types": [
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "string",
+              "presence_percent": 89
+            },
+            {
+              "path": "dateOfBirth",
+              "types": [
+                {
+                  "type": "date",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "date",
+              "presence_percent": 100
+            },
+            {
+              "path": "cityOfBirth",
+              "types": [
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "string",
+              "presence_percent": 92
+            },
+            {
+              "path": "socialSecurityNumber",
+              "types": [
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "string",
+              "presence_percent": 100
+            },
+            {
+              "path": "passportNumber",
+              "types": [
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "string",
+              "presence_percent": 22
+            },
+            {
+              "path": "salary",
+              "types": [
+                {
+                  "type": "double",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "double",
+              "presence_percent": 100
+            },
+            {
+              "path": "documents",
+              "types": [
+                {
+                  "type": "object",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "object",
+              "presence_percent": 100,
+              "nested_fields": [
+                {
+                  "path": "cv",
+                  "types": [
+                    {
+                      "type": "object",
+                      "frequency_percent": 100
+                    }
+                  ],
+                  "inferred_type": "object",
+                  "presence_percent": 74,
+                  "nested_fields": [
+                    {
+                      "path": "url",
+                      "types": [
+                        {
+                          "type": "string",
+                          "frequency_percent": 100
+                        }
+                      ],
+                      "inferred_type": "string",
+                      "presence_percent": 100
+                    },
+                    {
+                      "path": "uploadedAt",
+                      "types": [
+                        {
+                          "type": "date",
+                          "frequency_percent": 100
+                        }
+                      ],
+                      "inferred_type": "date",
+                      "presence_percent": 100
+                    }
+                  ]
+                },
+                {
+                  "path": "signature",
+                  "types": [
+                    {
+                      "type": "object",
+                      "frequency_percent": 100
+                    }
+                  ],
+                  "inferred_type": "object",
+                  "presence_percent": 61,
+                  "nested_fields": [
+                    {
+                      "path": "url",
+                      "types": [
+                        {
+                          "type": "string",
+                          "frequency_percent": 100
+                        }
+                      ],
+                      "inferred_type": "string",
+                      "presence_percent": 100
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "emergencyContact",
+              "types": [
+                {
+                  "type": "object",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "object",
+              "presence_percent": 57,
+              "nested_fields": [
+                {
+                  "path": "name",
+                  "types": [
+                    {
+                      "type": "string",
+                      "frequency_percent": 100
+                    }
+                  ],
+                  "inferred_type": "string",
+                  "presence_percent": 100
+                },
+                {
+                  "path": "phone",
+                  "types": [
+                    {
+                      "type": "string",
+                      "frequency_percent": 100
+                    }
+                  ],
+                  "inferred_type": "string",
+                  "presence_percent": 100
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "support",
+      "size_bytes": 7067592,
+      "data_size_bytes": 11779320,
+      "collections": [
+        {
+          "name": "tickets",
+          "document_count": 9021,
+          "average_doc_size_bytes": 1120,
+          "size_bytes": 6062112,
+          "indexes": [
+            "_id_",
+            "userId_1"
+          ],
+          "fields": [
+            {
+              "path": "_id",
+              "types": [
+                {
+                  "type": "objectId",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "objectId",
+              "presence_percent": 100
+            },
+            {
+              "path": "userId",
+              "types": [
+                {
+                  "type": "objectId",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "objectId",
+              "presence_percent": 100
+            },
+            {
+              "path": "title",
+              "types": [
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "string",
+              "presence_percent": 100
+            },
+            {
+              "path": "description",
+              "types": [
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "string",
+              "presence_percent": 100
+            },
+            {
+              "path": "assigneeName",
+              "types": [
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "string",
+              "presence_percent": 68
+            },
+            {
+              "path": "comments",
+              "types": [
+                {
+                  "type": "array",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "array",
+              "presence_percent": 72,
+              "nested_fields": [
+                {
+                  "path": "authorName",
+                  "types": [
+                    {
+                      "type": "string",
+                      "frequency_percent": 100
+                    }
+                  ],
+                  "inferred_type": "string",
+                  "presence_percent": 100
+                },
+                {
+                  "path": "comment",
+                  "types": [
+                    {
+                      "type": "string",
+                      "frequency_percent": 100
+                    }
+                  ],
+                  "inferred_type": "string",
+                  "presence_percent": 100
+                },
+                {
+                  "path": "createdAt",
+                  "types": [
+                    {
+                      "type": "date",
+                      "frequency_percent": 100
+                    }
+                  ],
+                  "inferred_type": "date",
+                  "presence_percent": 100
+                }
+              ]
+            },
+            {
+              "path": "comments[]",
+              "types": [
+                {
+                  "type": "object",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "object",
+              "presence_percent": 72
+            }
+          ]
+        },
+        {
+          "name": "feedbacks",
+          "document_count": 4410,
+          "average_doc_size_bytes": 380,
+          "size_bytes": 1005480,
+          "indexes": [
+            "_id_",
+            "userId_1"
+          ],
+          "fields": [
+            {
+              "path": "_id",
+              "types": [
+                {
+                  "type": "objectId",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "objectId",
+              "presence_percent": 100
+            },
+            {
+              "path": "userId",
+              "types": [
+                {
+                  "type": "objectId",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "objectId",
+              "presence_percent": 100
+            },
+            {
+              "path": "rating",
+              "types": [
+                {
+                  "type": "double",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "double",
+              "presence_percent": 100
+            },
+            {
+              "path": "comment",
+              "types": [
+                {
+                  "type": "string",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "string",
+              "presence_percent": 63
+            },
+            {
+              "path": "createdAt",
+              "types": [
+                {
+                  "type": "date",
+                  "frequency_percent": 100
+                }
+              ],
+              "inferred_type": "date",
               "presence_percent": 100
             }
           ]

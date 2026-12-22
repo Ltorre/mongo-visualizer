@@ -12,6 +12,10 @@ MongoDB schema information:
 	provides an interactive C4-style navigation (cluster → database →
 	collection → fields) and export tools.
 
+The explorer also offers a global field search across every collection, and a
+personal data (PII) page that lists likely personal fields from their names and
+imports or exports a `pii-rules.yaml` file. Detection needs a human review.
+
 Quick start
 -----------
 

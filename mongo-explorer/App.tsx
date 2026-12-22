@@ -1,9 +1,22 @@
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { useState, useCallback, useEffect, useMemo } from 'react';
 import { Upload, FileJson, AlertCircle, Play } from 'lucide-react';
 import { ClusterScan, Database, Collection, ViewLevel, BreadcrumbItem, Field } from './types';
 import { ClusterView, DatabaseView, CollectionView, FieldView } from './views/Levels';
+import { SearchView } from './views/Search';
+import { PiiView, emptyPiiState } from './views/Pii';
+import { FlatField, flattenFields } from './fields';
 
-const DEFAULT_SCHEMA_URL = 'https://raw.githubusercontent.com/Ltorre/mongo-visualizer/main/mongo-scanner/sample-schema.json';
+type Page = 'explorer' | 'search' | 'pii';
+
+const PAGES: { id: Page; label: string }[] = [
+  { id: 'explorer', label: 'Explorer' },
+  { id: 'search', label: 'Search' },
+  { id: 'pii', label: 'PII' },
+];
+
+// Private deployments build with VITE_DEFAULT_SCHEMA_URL to serve their own scan.
+const HOSTED_SCHEMA_URL: string | undefined = import.meta.env.VITE_DEFAULT_SCHEMA_URL;
+const DEFAULT_SCHEMA_URL = HOSTED_SCHEMA_URL || 'https://raw.githubusercontent.com/Ltorre/mongo-visualizer/main/mongo-scanner/sample-schema.json';
 const SESSION_STORAGE_KEY = 'mongo-c4-explorer.session.v1';
 
 interface ExplorerRoute {
@@ -68,14 +81,18 @@ const sameRoute = (left: ExplorerRoute, right: ExplorerRoute) => (
   left.fieldPath === right.fieldPath
 );
 
-const findField = (fields: Field[], path: string): Field | null => {
+// Nested field paths are relative in scan files: routes use the full dotted path.
+const findField = (fields: Field[], path: string, parent = ''): Field | null => {
   for (const field of fields) {
-    if (field.path === path) {
-      return field;
+    const fullPath = parent && !field.path.startsWith(`${parent}.`) ? `${parent}.${field.path}` : field.path;
+    if (fullPath === path) {
+      return { ...field, path: fullPath };
     }
-    const nestedField = field.nested_fields ? findField(field.nested_fields, path) : null;
-    if (nestedField) {
-      return nestedField;
+    if (field.nested_fields && path.startsWith(`${fullPath}.`)) {
+      const nestedField = findField(field.nested_fields, path, fullPath);
+      if (nestedField) {
+        return nestedField;
+      }
     }
   }
   return null;
@@ -148,6 +165,16 @@ function App() {
   const [route, setRoute] = useState<ExplorerRoute>(() => parseRoute(window.location.hash));
   const [error, setError] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
+  const [page, setPage] = useState<Page>('explorer');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [piiState, setPiiState] = useState(emptyPiiState);
+  const flatFields = useMemo(() => (data ? flattenFields(data) : []), [data]);
+
+  const resetPages = () => {
+    setPage('explorer');
+    setSearchQuery('');
+    setPiiState(emptyPiiState);
+  };
 
   const currentLevel = route.level;
   const selectedDatabase = data && route.databaseName
@@ -181,6 +208,7 @@ function App() {
     window.history.replaceState({ mongoExplorerRoute: initialRoute }, '', routeToHash(initialRoute));
 
     const handleHistoryNavigation = () => {
+      setPage('explorer');
       setRoute(parseRoute(window.location.hash));
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
@@ -211,6 +239,7 @@ function App() {
   }, [data, clusterName]);
 
   const handleLoadedSchema = (json: ClusterScan) => {
+    resetPages();
     setData(json);
     setClusterName(json.cluster_name || 'Cluster-Home');
     replaceRoute(clusterRoute());
@@ -251,7 +280,7 @@ function App() {
       handleLoadedSchema(json);
     } catch (err) {
        console.error(err);
-       setError("Could not load the GitHub sample schema. Check the network connection and try again.");
+       setError("Could not load the schema. Check the network connection and try again.");
     }
   };
 
@@ -298,7 +327,18 @@ function App() {
     }
   };
 
+  const openField = ({ database, collection, path }: FlatField) => {
+    setPage('explorer');
+    navigateToRoute({
+      level: ViewLevel.FIELD,
+      databaseName: database.name,
+      collectionName: collection.name,
+      fieldPath: path,
+    });
+  };
+
   const navigateToLevel = (level: ViewLevel) => {
+    setPage('explorer');
     if (level === ViewLevel.CLUSTER) {
       navigateToRoute(clusterRoute());
     } else if (level === ViewLevel.DATABASE) {
@@ -354,7 +394,7 @@ function App() {
                   className="mx-auto flex items-center gap-2 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-sm font-medium transition-colors"
                 >
                   <Play size={16} className="text-indigo-600" />
-                  Load GitHub sample schema
+                  {HOSTED_SCHEMA_URL ? 'Load latest schema' : 'Load GitHub sample schema'}
                </button>
             </div>
 
@@ -384,10 +424,22 @@ function App() {
               <span className="font-bold text-slate-900 hidden sm:block">Mongo Explorer</span>
             </div>
 
+            <div className="flex gap-1">
+              {PAGES.map(p => (
+                <button
+                  key={p.id}
+                  onClick={() => setPage(p.id)}
+                  className={`px-3 py-1.5 rounded-md text-sm transition-colors ${page === p.id ? 'bg-indigo-600 text-white font-medium' : 'text-slate-600 hover:bg-slate-100'}`}
+                >
+                  {p.label}
+                </button>
+              ))}
+            </div>
+
             <div className="h-6 w-px bg-slate-200 mx-2"></div>
 
             {/* Breadcrumbs */}
-            <div className="flex items-center gap-2 text-sm overflow-x-auto no-scrollbar whitespace-nowrap">
+            <div className={`flex items-center gap-2 text-sm overflow-x-auto no-scrollbar whitespace-nowrap ${page !== 'explorer' ? 'invisible' : ''}`}>
               <button 
                 onClick={() => navigateToLevel(ViewLevel.CLUSTER)}
                 className={`px-3 py-1.5 rounded-md transition-colors ${currentLevel === ViewLevel.CLUSTER ? 'bg-indigo-50 text-indigo-700 font-medium' : 'text-slate-500 hover:bg-slate-50'}`}
@@ -450,35 +502,45 @@ function App() {
 
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {currentLevel === ViewLevel.CLUSTER && (
-          <ClusterView 
-            data={data} 
-            clusterName={clusterName} 
-            onRenameCluster={setClusterName} 
-            onSelectDatabase={handleSelectDatabase} 
-          />
+        {page === 'search' && (
+          <SearchView fields={flatFields} query={searchQuery} onQueryChange={setSearchQuery} onSelect={openField} />
         )}
+
+        {page === 'pii' && (
+          <PiiView fields={flatFields} state={piiState} onChange={setPiiState} onSelect={openField} />
+        )}
+
+        {page === 'explorer' && (<>
+          {currentLevel === ViewLevel.CLUSTER && (
+            <ClusterView 
+              data={data} 
+              clusterName={clusterName} 
+              onRenameCluster={setClusterName} 
+              onSelectDatabase={handleSelectDatabase} 
+            />
+          )}
         
-        {currentLevel === ViewLevel.DATABASE && selectedDatabase && (
-          <DatabaseView 
-            database={selectedDatabase} 
-            onSelectCollection={handleSelectCollection} 
-          />
-        )}
+          {currentLevel === ViewLevel.DATABASE && selectedDatabase && (
+            <DatabaseView 
+              database={selectedDatabase} 
+              onSelectCollection={handleSelectCollection} 
+            />
+          )}
 
-        {currentLevel === ViewLevel.COLLECTION && selectedCollection && (
-          <CollectionView 
-            collection={selectedCollection} 
-            onSelectField={handleSelectField}
-          />
-        )}
+          {currentLevel === ViewLevel.COLLECTION && selectedCollection && (
+            <CollectionView 
+              collection={selectedCollection} 
+              onSelectField={handleSelectField}
+            />
+          )}
 
-        {currentLevel === ViewLevel.FIELD && selectedField && selectedCollection && (
-          <FieldView 
-            field={selectedField}
-            collection={selectedCollection}
-          />
-        )}
+          {currentLevel === ViewLevel.FIELD && selectedField && selectedCollection && (
+            <FieldView 
+              field={selectedField}
+              collection={selectedCollection}
+            />
+          )}
+        </>)}
       </main>
     </div>
   );
