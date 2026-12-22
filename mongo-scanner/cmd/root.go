@@ -128,6 +128,10 @@ func runScan(cmd *cobra.Command, args []string) error {
 	// Print summary
 	printSummary(result, log)
 
+	if failed := s.Failed(); failed > 0 {
+		return fmt.Errorf("incomplete scan: %d databases or collections are missing from %s (see errors above)", failed, output)
+	}
+
 	return nil
 }
 

@@ -5,6 +5,7 @@ import (
 	"strings"
 
 	"go.mongodb.org/mongo-driver/bson"
+	"go.mongodb.org/mongo-driver/bson/primitive"
 
 	"mongo-scanner/internal/types"
 )
@@ -26,7 +27,7 @@ func NewDocumentAnalyzer() *DocumentAnalyzer {
 
 // Add incorporates one document into the analysis.
 func (a *DocumentAnalyzer) Add(doc bson.M) {
-	extractFields(doc, "", a.fieldStats)
+	extractFields(doc, "", a.fieldStats, map[string]bool{})
 	a.totalDocs++
 }
 
@@ -36,6 +37,14 @@ func (a *DocumentAnalyzer) Result() *types.CollectionAnalysis {
 		return &types.CollectionAnalysis{
 			Fields:           []types.Field{},
 			SchemaConfidence: 0,
+		}
+	}
+
+	// Index direct children once: maps with dynamic keys can produce many paths.
+	children := make(map[string][]string)
+	for path := range a.fieldStats {
+		if i := strings.LastIndex(path, "."); i >= 0 {
+			children[path[:i]] = append(children[path[:i]], path)
 		}
 	}
 
@@ -49,7 +58,7 @@ func (a *DocumentAnalyzer) Result() *types.CollectionAnalysis {
 			continue
 		}
 
-		field := buildField(path, stat, a.fieldStats, a.totalDocs)
+		field := buildField(path, stat, a.fieldStats, children, a.totalDocs)
 		fields = append(fields, field)
 
 		if field.PresencePercent < 5.0 {
@@ -95,76 +104,70 @@ type fieldStat struct {
 	isArray     bool
 }
 
+// record counts one value of a path. seen holds the paths already met in the current document.
+func record(stats map[string]*fieldStat, seen map[string]bool, path, typeName string) *fieldStat {
+	stat, exists := stats[path]
+	if !exists {
+		stat = &fieldStat{types: make(map[string]int)}
+		stats[path] = stat
+	}
+	if !seen[path] {
+		seen[path] = true
+		stat.occurrences++
+	}
+	stat.types[typeName]++
+	return stat
+}
+
 // extractFields recursively extracts all field paths from a document
-func extractFields(doc bson.M, prefix string, stats map[string]*fieldStat) {
+func extractFields(doc bson.M, prefix string, stats map[string]*fieldStat, seen map[string]bool) {
 	for key, value := range doc {
 		path := key
 		if prefix != "" {
 			path = prefix + "." + key
 		}
 
-		// Initialize or update field stats
-		if _, exists := stats[path]; !exists {
-			stats[path] = &fieldStat{
-				types: make(map[string]int),
-			}
-		}
+		stat := record(stats, seen, path, types.GetBSONTypeName(value))
 
-		stat := stats[path]
-		stat.occurrences++
-
-		// Detect type
-		typeName := types.GetBSONTypeName(value)
-		stat.types[typeName]++
-
-		// Handle nested objects
-		if typeName == "object" {
+		switch v := value.(type) {
+		case bson.M:
 			stat.isObject = true
-			if nestedDoc, ok := value.(bson.M); ok {
-				extractFields(nestedDoc, path, stats)
-			} else if nestedDoc, ok := value.(map[string]interface{}); ok {
-				extractFields(bson.M(nestedDoc), path, stats)
-			}
-		}
-
-		// Handle arrays
-		if typeName == "array" {
+			extractFields(v, path, stats, seen)
+		case map[string]interface{}:
+			stat.isObject = true
+			extractFields(bson.M(v), path, stats, seen)
+		// The driver decodes arrays as primitive.A, which does not match []interface{}.
+		case primitive.A:
 			stat.isArray = true
-			if arr, ok := value.([]interface{}); ok {
-				analyzeArray(arr, path, stats)
-			}
+			analyzeArray(v, path, path+"[]", stats, seen)
+		case []interface{}:
+			stat.isArray = true
+			analyzeArray(v, path, path+"[]", stats, seen)
 		}
 	}
 }
 
-// analyzeArray analyzes array contents
-func analyzeArray(arr []interface{}, path string, stats map[string]*fieldStat) {
-	arrayPath := path + "[]"
-
-	if _, exists := stats[arrayPath]; !exists {
-		stats[arrayPath] = &fieldStat{
-			types: make(map[string]int),
-		}
-	}
-
+// analyzeArray records item types under itemPath ("tags[]"). Fields of object items
+// are stored under the array path itself, as in MongoDB dot notation ("emails.address").
+func analyzeArray(arr []interface{}, path, itemPath string, stats map[string]*fieldStat, seen map[string]bool) {
 	for _, item := range arr {
-		typeName := types.GetBSONTypeName(item)
-		stats[arrayPath].types[typeName]++
-		stats[arrayPath].occurrences++
+		record(stats, seen, itemPath, types.GetBSONTypeName(item))
 
-		// If array contains objects, analyze their structure
-		if typeName == "object" {
-			if nestedDoc, ok := item.(bson.M); ok {
-				extractFields(nestedDoc, arrayPath, stats)
-			} else if nestedDoc, ok := item.(map[string]interface{}); ok {
-				extractFields(bson.M(nestedDoc), arrayPath, stats)
-			}
+		switch v := item.(type) {
+		case bson.M:
+			extractFields(v, path, stats, seen)
+		case map[string]interface{}:
+			extractFields(bson.M(v), path, stats, seen)
+		case primitive.A:
+			analyzeArray(v, path, itemPath+"[]", stats, seen)
+		case []interface{}:
+			analyzeArray(v, path, itemPath+"[]", stats, seen)
 		}
 	}
 }
 
 // buildField creates a Field struct from collected statistics
-func buildField(path string, stat *fieldStat, allStats map[string]*fieldStat, totalDocs int) types.Field {
+func buildField(path string, stat *fieldStat, allStats map[string]*fieldStat, children map[string][]string, totalDocs int) types.Field {
 	// Calculate type frequencies
 	typeFreqs := make([]types.TypeFrequency, 0, len(stat.types))
 	totalOccurrences := 0
@@ -199,28 +202,22 @@ func buildField(path string, stat *fieldStat, allStats map[string]*fieldStat, to
 	}
 
 	// Add nested fields for objects
-	if stat.isObject {
-		field.NestedFields = getNestedFields(path, allStats, totalDocs)
+	if stat.isObject || stat.isArray {
+		field.NestedFields = getNestedFields(path, allStats, children, totalDocs)
 	}
 
 	return field
 }
 
-// getNestedFields collects all nested fields under a given path
-func getNestedFields(parentPath string, allStats map[string]*fieldStat, totalDocs int) []types.Field {
+// getNestedFields builds the direct children of a path
+func getNestedFields(parentPath string, allStats map[string]*fieldStat, children map[string][]string, totalDocs int) []types.Field {
 	var nested []types.Field
-	prefix := parentPath + "."
 
-	for path, stat := range allStats {
-		if strings.HasPrefix(path, prefix) {
-			// Check if this is a direct child (not nested deeper)
-			remaining := strings.TrimPrefix(path, prefix)
-			if !strings.Contains(remaining, ".") {
-				field := buildField(remaining, stat, allStats, totalDocs)
-				field.Path = remaining // Use relative path
-				nested = append(nested, field)
-			}
-		}
+	for _, path := range children[parentPath] {
+		// The full path is needed to find the deeper levels.
+		field := buildField(path, allStats[path], allStats, children, totalDocs)
+		field.Path = strings.TrimPrefix(path, parentPath+".") // Use relative path
+		nested = append(nested, field)
 	}
 
 	// Sort nested fields

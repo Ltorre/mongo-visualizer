@@ -67,7 +67,8 @@ const generateGoStruct = (collectionName: string, fields: Field[]): string => {
   const processFields = (fields: Field[], indent: string): string => {
     if (!fields || fields.length === 0) return '';
     
-    return fields.map(field => {
+    // "foo[]" entries describe array items, "foo" already stands for the field.
+    return fields.filter(field => !field.path.endsWith('[]')).map(field => {
        const key = field.path.split('.').pop() || '';
        // Clean key for Go field name, handle special characters if any
        const cleanKey = key.replace(/[^a-zA-Z0-9_]/g, '');
@@ -84,7 +85,11 @@ const generateGoStruct = (collectionName: string, fields: Field[]): string => {
        else if (t === 'date') typeStr = 'time.Time';
        else if (['int32', 'int64', 'number'].includes(t)) typeStr = 'int64';
        else if (t === 'double') typeStr = 'float64';
-       else if (t === 'array') typeStr = '[]interface{}'; 
+       else if (t === 'array') {
+           typeStr = field.nested_fields && field.nested_fields.length > 0
+               ? `[]struct {\n${processFields(field.nested_fields, indent + '    ')}${indent}}`
+               : '[]interface{}';
+       }
        else if (t === 'object') {
            if (field.nested_fields && field.nested_fields.length > 0) {
                typeStr = `struct {\n${processFields(field.nested_fields, indent + '    ')}${indent}}`;
@@ -118,6 +123,7 @@ ${processFields(fields, '    ')}
 const countFieldMatches = (fields: Field[], term: string): number => {
   let count = 0;
   for (const f of fields) {
+    if (f.path.endsWith('[]')) continue;
     if (f.path.toLowerCase().includes(term)) count++;
     if (f.nested_fields && f.nested_fields.length > 0) {
       count += countFieldMatches(f.nested_fields, term);

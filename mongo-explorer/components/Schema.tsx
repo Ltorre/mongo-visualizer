@@ -6,6 +6,7 @@ import { getColorForType } from '../utils';
 interface SchemaNodeProps {
   field: Field;
   depth?: number;
+  parentPath?: string;
   onSelectField?: (field: Field) => void;
   expandTrigger?: number;
   collapseTrigger?: number;
@@ -26,6 +27,7 @@ const TypeIcon: React.FC<{ type: string; className?: string }> = ({ type, classN
 export const SchemaNode: React.FC<SchemaNodeProps> = ({ 
   field, 
   depth = 0, 
+  parentPath = '',
   onSelectField,
   expandTrigger = 0,
   collapseTrigger = 0
@@ -52,6 +54,8 @@ export const SchemaNode: React.FC<SchemaNodeProps> = ({
       setIsOpen(false);
     }
   }, [collapseTrigger, hasChildren]);
+
+  const fullPath = parentPath && !field.path.startsWith(`${parentPath}.`) ? `${parentPath}.${field.path}` : field.path;
 
   const typeColorClass = getColorForType(field.inferred_type);
 
@@ -98,7 +102,7 @@ export const SchemaNode: React.FC<SchemaNodeProps> = ({
              <button 
                onClick={(e) => {
                  e.stopPropagation();
-                 onSelectField(field);
+                 onSelectField({ ...field, path: fullPath });
                }}
                className="opacity-0 group-hover/row:opacity-100 transition-opacity p-1.5 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-md"
                title="Analyze Field Types & Indexes"
@@ -128,6 +132,7 @@ export const SchemaNode: React.FC<SchemaNodeProps> = ({
               key={idx} 
               field={child} 
               depth={depth + 1} 
+              parentPath={fullPath}
               onSelectField={onSelectField}
               expandTrigger={expandTrigger}
               collapseTrigger={collapseTrigger}

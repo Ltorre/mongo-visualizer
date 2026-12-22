@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"regexp"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"go.mongodb.org/mongo-driver/bson"
@@ -21,6 +22,12 @@ type Scanner struct {
 	client  *mongo.Client
 	options types.ScanOptions
 	log     *logger.Logger
+	failed  atomic.Int64 // databases and collections missing from the result
+}
+
+// Failed returns how many databases or collections could not be scanned
+func (s *Scanner) Failed() int64 {
+	return s.failed.Load()
 }
 
 // NewScanner creates a new MongoDB scanner
@@ -104,6 +111,7 @@ func (s *Scanner) ScanAll(ctx context.Context) (*types.ScanResult, error) {
 
 			dbSchema, err := s.scanDatabase(ctx, dbName, databaseSizes[dbName])
 			if err != nil {
+				s.failed.Add(1)
 				s.log.Error("Error scanning database %s: %v", dbName, err)
 				return
 			}
@@ -184,6 +192,7 @@ func (s *Scanner) scanDatabase(ctx context.Context, dbName string, sizeOnDisk in
 
 			collSchema, err := s.ScanCollection(ctx, dbName, collName)
 			if err != nil {
+				s.failed.Add(1)
 				s.log.Error("Error scanning collection %s.%s: %v", dbName, collName, err)
 				return
 			}
